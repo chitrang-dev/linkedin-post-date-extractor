@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LinkedIn Post Date Extractor</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="tool" aria-labelledby="app-title">
+        <div class="heading">
+          <p class="eyebrow">LinkedIn URL utility</p>
+          <h1 id="app-title">Post Date Extractor</h1>
+        </div>
+
+        <form id="extractor-form" class="form">
+          <label for="post-url">LinkedIn post URL</label>
+          <div class="input-row">
+            <input
+              id="post-url"
+              name="post-url"
+              type="url"
+              inputmode="url"
+              autocomplete="off"
+              placeholder="https://www.linkedin.com/posts/..."
+              value="https://www.linkedin.com/posts/chitrangdave_in-technology-it-feels-great-to-be-right-share-7448012321190285313-e7Zo/"
+              required
+            >
+            <button type="submit">Extract</button>
+          </div>
+          <p id="error" class="error" role="alert"></p>
+        </form>
+
+        <section id="result" class="result" aria-live="polite" hidden>
+          <div>
+            <span class="label">Posted date</span>
+            <strong id="posted-date"></strong>
+          </div>
+          <div>
+            <span class="label">Local time</span>
+            <strong id="posted-time"></strong>
+          </div>
+          <div>
+            <span class="label">Activity ID</span>
+            <code id="activity-id"></code>
+          </div>
+          <div>
+            <span class="label">Unix milliseconds</span>
+            <code id="unix-ms"></code>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
